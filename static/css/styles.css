@@ -1,0 +1,40 @@
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#0f1115;color:#e8e8ea}
+a{color:inherit}
+.container{width:min(1100px,calc(100% - 32px));margin:0 auto}
+
+.header{position:sticky;top:0;background:rgba(15,17,21,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.06);z-index:10}
+.header__inner{padding:24px 0;display:flex;align-items:center;justify-content:center;gap:16px;flex-direction:column}
+.logo{margin:0;font-size:36px;font-weight:800;background:linear-gradient(90deg,#60a5fa,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.header__center{text-align:center}
+
+.grid{padding:24px 0 40px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:720px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:440px){.grid{grid-template-columns:1fr}}
+
+.card{border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);border-radius:14px;overflow:hidden;cursor:pointer;transition:.15s}
+.card:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.18)}
+.card__img{width:100%;aspect-ratio:1/1;overflow:hidden}
+.card__img img{width:100%;height:100%;object-fit:cover}
+.card__title{padding:10px 12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.empty{margin:30px 0;padding:16px;border:1px dashed rgba(255,255,255,.18);border-radius:12px;background:rgba(255,255,255,.03)}
+
+.btn-primary{background:#3b82f6;color:white;border:0;border-radius:14px;padding:12px 22px;font-weight:700;cursor:pointer}
+.btn-primary:hover{background:#2563eb}
+.btn-big{font-size:16px;padding:16px 28px;box-shadow:0 0 25px rgba(96,165,250,.6)}
+
+.modal{position:fixed;inset:0;display:none;z-index:100}
+.modal.is-open{display:block}
+.modal__backdrop{position:absolute;inset:0;background:rgba(0,0,0,.65)}
+.modal__content{position:relative;width:min(920px,calc(100% - 24px));margin:6vh auto;background:#121622;border-radius:16px}
+.modal__close{position:absolute;top:10px;right:10px;background:none;border:0;color:white;font-size:20px}
+.modal__body{display:grid;grid-template-columns:1.1fr .9fr}
+.modal__imgwrap{aspect-ratio:1/1;overflow:hidden}
+.modal__imgwrap img{width:100%;height:100%;object-fit:cover}
+.modal__info{padding:18px;display:flex;flex-direction:column;gap:12px}
+.modal__edit{align-self:flex-start}
+
+#createModal input{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px 12px;color:white}
