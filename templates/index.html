@@ -1,10 +1,70 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <title>Title</title>
+  <meta charset="utf-8">
+  <title>Wishlist</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
 </head>
-<body>
 
+<body>
+<header class="header">
+  <div class="container header__inner header__center">
+    <h1 class="logo">Marin’s WishList</h1>
+    <button class="btn-primary btn-big" id="addWishBtn">＋ Добавить желание</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="grid" id="grid"></section>
+
+  <div class="empty" id="empty" hidden>
+  <img src="/static/img/empty.webp" class="empty__img">
+  <div class="empty__text">Неужели твой парень так крут, что исполнил все твои желания ?)))</div>
+  </div>
+
+</main>
+
+<div class="modal" id="modal">
+  <div class="modal__backdrop"></div>
+  <div class="modal__content">
+    <button class="modal__close">✕</button>
+
+    <div class="modal__body">
+      <div class="modal__imgwrap">
+        <img id="modalImg">
+      </div>
+      <div class="modal__info">
+        <h2 id="modalTitle"></h2>
+        <div id="modalPrice" class="modal__price"></div>
+        <div id="modalDescription" class="modal__description"></div>
+        <div class="modal__linkwrap"><span id="modalLink"></span></div>
+
+        <div class="modal__actions">
+          <button class="btn-primary modal__edit" id="editBtn">⚙️ Редактировать</button>
+          <button class="btn-danger modal__delete" id="deleteBtn">🗑 Удалить</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="createModal">
+  <div class="modal__backdrop"></div>
+  <div class="modal__content">
+    <button class="modal__close">✕</button>
+    <div class="modal__info">
+      <h2 id="formTitle">Новое желание</h2>
+      <input id="formName" placeholder="Название">
+      <input id="formPrice" placeholder="Цена">
+      <textarea id="formDescription" placeholder="Описание"></textarea>
+      <input id="formLink" placeholder="Ссылка">
+      <input id="formImage" type="file">
+      <button class="btn-primary btn-big" id="saveBtn">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<script src="/static/js/app.js"></script>
 </body>
 </html>
