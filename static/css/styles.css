@@ -153,8 +153,13 @@ a{color:inherit}
 .modal__imgwrap img{
   width:100%;
   height:100%;
-  object-fit:cover
+  object-fit:cover;
+
+  transform: scale(1.08);
+
+  animation: imgPulse 6s ease-in-out infinite;
 }
+
 
 .modal__info{
   padding:24px;
@@ -223,4 +228,73 @@ a{color:inherit}
   border-radius: 10px;
   font-size: 13px;
   word-break: break-all;
+}
+
+.modal__actions{
+  margin-top:auto;
+  display:flex;
+  gap:12px;
+}
+
+.modal__edit,
+.modal__delete{
+  flex:1;
+}
+
+.btn-danger{
+  background:linear-gradient(135deg,#ff5b5b,#ff3b3b);
+  color:white;
+  border:0;
+  border-radius:14px;
+  padding:14px 28px;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow:0 10px 30px rgba(255,80,80,.35);
+}
+
+.btn-danger:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.1);
+}
+
+.empty{
+  margin:60px 0;
+  text-align:center;
+  opacity:.8;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:18px;
+}
+
+.empty__img{
+  width: auto;
+  height: 240px;
+  transform: scale(1.6);
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,0.6));
+  transition: transform 0.5s ease;
+  animation: float 4s ease-in-out infinite;
+}
+
+.empty__text{
+  font-size:15px;
+  opacity:.7;
+}
+
+@keyframes float{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+  100%{transform:translateY(0)}
+}
+
+@keyframes imgPulse {
+  0% {
+    transform: scale(1.08);
+  }
+  50% {
+    transform: scale(1.14);
+  }
+  100% {
+    transform: scale(1.08);
+  }
 }

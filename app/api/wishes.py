@@ -100,16 +100,19 @@ async def update_wish(
     return wish
 
 
-@router.delete("/{wish_id}")
+from sqlalchemy import delete
+
+@router.delete("/{wish_id}", status_code=204)
 async def delete_wish(wish_id: int, db: AsyncSession = Depends(get_db)):
-    result = await db.execute(select(Wish).where(Wish.id == wish_id))
-    wish = result.scalar_one_or_none()
-    if not wish:
+
+    result = await db.execute(select(Wish.image_path).where(Wish.id == wish_id))
+    image_path = result.scalar_one_or_none()
+
+    if not image_path:
         raise HTTPException(status_code=404, detail="Wish not found")
 
-    if os.path.exists(wish.image_path):
-        os.remove(wish.image_path)
+    if os.path.exists(image_path):
+        os.remove(image_path)
 
-    await db.delete(wish)
+    await db.execute(delete(Wish).where(Wish.id == wish_id))
     await db.commit()
-    return Response(status_code=204)

@@ -16,7 +16,12 @@
 
 <main class="container">
   <section class="grid" id="grid"></section>
-  <div class="empty" id="empty" hidden>Пока нет желаний</div>
+
+  <div class="empty" id="empty" hidden>
+  <img src="/static/img/empty.webp" class="empty__img">
+  <div class="empty__text">Неужели твой парень так крут, что исполнил все твои желания ?)))</div>
+  </div>
+
 </main>
 
 <div class="modal" id="modal">
@@ -33,7 +38,12 @@
         <div id="modalPrice" class="modal__price"></div>
         <div id="modalDescription" class="modal__description"></div>
         <div class="modal__linkwrap"><span id="modalLink"></span></div>
-        <button class="btn-primary modal__edit" id="editBtn">⚙️ Редактировать</button>
+
+        <div class="modal__actions">
+          <button class="btn-primary modal__edit" id="editBtn">⚙️ Редактировать</button>
+          <button class="btn-danger modal__delete" id="deleteBtn">🗑 Удалить</button>
+        </div>
+
       </div>
     </div>
   </div>

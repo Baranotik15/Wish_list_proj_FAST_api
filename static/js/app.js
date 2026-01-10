@@ -15,6 +15,7 @@ const modalPrice = document.getElementById("modalPrice")
 const editBtn = document.getElementById("editBtn")
 const addWishBtn = document.getElementById("addWishBtn")
 const saveBtn = document.getElementById("saveBtn")
+const deleteBtn = document.getElementById("deleteBtn")
 
 const formTitle = document.getElementById("formTitle")
 const formName = document.getElementById("formName")
@@ -44,6 +45,20 @@ addWishBtn.addEventListener("click", () => {
 editBtn.addEventListener("click", () => {
   formTitle.textContent = "Редактировать"
   createModal.classList.add("is-open")
+})
+
+deleteBtn.addEventListener("click", async () => {
+  if (!currentId) return
+
+  const ok = confirm("Вы точно хотите удалить это желание?")
+  if (!ok) return
+
+  await fetch(`/wishes/${currentId}`, {
+    method: "DELETE"
+  })
+
+  modal.classList.remove("is-open")
+  load()
 })
 
 saveBtn.addEventListener("click", async () => {
@@ -77,7 +92,12 @@ async function load() {
   const data = await r.json()
 
   grid.innerHTML = ""
-  empty.hidden = data.length > 0
+
+  const hasItems = Array.isArray(data) && data.length > 0
+
+  empty.style.display = hasItems ? "none" : "flex"
+  grid.style.display = hasItems ? "grid" : "none"
+
 
   data.forEach(w => {
     const card = document.createElement("article")
