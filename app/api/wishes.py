@@ -22,10 +22,7 @@ async def get_wishes(db: AsyncSession = Depends(get_db)):
 
 
 @router.get("/{wish_id}")
-async def get_wish(
-        wish_id: int,
-        db: AsyncSession = Depends(get_db)
-):
+async def get_wish(wish_id: int, db: AsyncSession = Depends(get_db)):
     result = await db.execute(select(Wish).where(Wish.id == wish_id))
     wish = result.scalar_one_or_none()
     if not wish:
@@ -36,6 +33,8 @@ async def get_wish(
 @router.post("/")
 async def post_wish(
     title: str = Form(...),
+    description: str | None = Form(None),
+    price: int | None = Form(None),
     link: str | None = Form(None),
     image: UploadFile = File(...),
     db: AsyncSession = Depends(get_db)
@@ -46,7 +45,14 @@ async def post_wish(
     with open(file_path, "wb") as f:
         f.write(await image.read())
 
-    wish = Wish(title=title, link=link, image_path=file_path)
+    wish = Wish(
+        title=title,
+        link=link,
+        description=description,
+        price=price,
+        image_path=file_path
+    )
+
     db.add(wish)
     await db.commit()
     await db.refresh(wish)
@@ -57,6 +63,8 @@ async def post_wish(
 async def update_wish(
     wish_id: int,
     title: str | None = Form(None),
+    description: str | None = Form(None),
+    price: int | None = Form(None),
     link: str | None = Form(None),
     image: UploadFile | None = File(None),
     db: AsyncSession = Depends(get_db)
@@ -68,15 +76,23 @@ async def update_wish(
 
     if title is not None:
         wish.title = title
+    if description is not None:
+        wish.description = description
+    if price is not None:
+        wish.price = price
     if link is not None:
         wish.link = link
+
     if image is not None:
         if os.path.exists(wish.image_path):
             os.remove(wish.image_path)
+
         filename = f"{uuid.uuid4()}_{image.filename}"
         new_path = f"static/img/{filename}"
+
         with open(new_path, "wb") as f:
             f.write(await image.read())
+
         wish.image_path = new_path
 
     await db.commit()
@@ -85,16 +101,15 @@ async def update_wish(
 
 
 @router.delete("/{wish_id}")
-async def delete_wish(
-        wish_id: int,
-        db: AsyncSession = Depends(get_db)
-):
+async def delete_wish(wish_id: int, db: AsyncSession = Depends(get_db)):
     result = await db.execute(select(Wish).where(Wish.id == wish_id))
     wish = result.scalar_one_or_none()
     if not wish:
         raise HTTPException(status_code=404, detail="Wish not found")
+
     if os.path.exists(wish.image_path):
         os.remove(wish.image_path)
+
     await db.delete(wish)
     await db.commit()
     return Response(status_code=204)

@@ -1,40 +1,226 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#0f1115;color:#e8e8ea}
+body{
+  margin:0;
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  background:radial-gradient(circle at top,#14182a,#0b0d14 60%);
+  color:#e8e8ea
+}
+
 a{color:inherit}
 .container{width:min(1100px,calc(100% - 32px));margin:0 auto}
 
-.header{position:sticky;top:0;background:rgba(15,17,21,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.06);z-index:10}
-.header__inner{padding:24px 0;display:flex;align-items:center;justify-content:center;gap:16px;flex-direction:column}
-.logo{margin:0;font-size:36px;font-weight:800;background:linear-gradient(90deg,#60a5fa,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.header__center{text-align:center}
+.header{
+  position:sticky;
+  top:0;
+  background:rgba(10,12,20,.8);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,255,255,.06);
+  z-index:10
+}
 
-.grid{padding:24px 0 40px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.header__inner{
+  padding:32px 0 36px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:18px;
+  flex-direction:column
+}
+
+.logo{
+  margin:0;
+  font-family:"Playfair Display",serif;
+  font-size:42px;
+  font-weight:700;
+  background:linear-gradient(90deg,#7aa2ff,#d6b4ff);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent
+}
+
+.grid{
+  padding:40px 0 60px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px
+}
+
 @media(max-width:980px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:720px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:440px){.grid{grid-template-columns:1fr}}
 
-.card{border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);border-radius:14px;overflow:hidden;cursor:pointer;transition:.15s}
-.card:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.18)}
-.card__img{width:100%;aspect-ratio:1/1;overflow:hidden}
-.card__img img{width:100%;height:100%;object-fit:cover}
-.card__title{padding:10px 12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card{
+  background:linear-gradient(180deg,#15192b,#0f1220);
+  border-radius:20px;
+  overflow:hidden;
+  cursor:pointer;
+  box-shadow:0 20px 40px rgba(0,0,0,.6);
+  transition:.25s
+}
 
-.empty{margin:30px 0;padding:16px;border:1px dashed rgba(255,255,255,.18);border-radius:12px;background:rgba(255,255,255,.03)}
+.card:hover{
+  transform:translateY(-6px) scale(1.02);
+  box-shadow:0 30px 70px rgba(0,0,0,.8)
+}
 
-.btn-primary{background:#3b82f6;color:white;border:0;border-radius:14px;padding:12px 22px;font-weight:700;cursor:pointer}
-.btn-primary:hover{background:#2563eb}
-.btn-big{font-size:16px;padding:16px 28px;box-shadow:0 0 25px rgba(96,165,250,.6)}
+.card__img{
+  width:100%;
+  aspect-ratio:1/1;
+  overflow:hidden;
+  background:#0b0e16
+}
+
+.card__img img{
+  width:100%;
+  height:100%;
+  object-fit:cover
+}
+
+.card__title{
+  text-align:center;
+  padding:14px 10px 6px;
+  font-family:"Playfair Display",serif;
+  font-size:18px;
+  font-weight:600
+}
+
+.card__price{
+  text-align:center;
+  padding-bottom:14px;
+  font-weight:700;
+  color:#7aa2ff
+}
+
+.empty{
+  margin:40px 0;
+  text-align:center;
+  opacity:.6
+}
+
+.btn-primary{
+  background:linear-gradient(135deg,#5b8cff,#7b61ff);
+  color:white;
+  border:0;
+  border-radius:14px;
+  padding:14px 28px;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow:0 10px 30px rgba(120,120,255,.4)
+}
+
+.btn-primary:hover{transform:translateY(-2px)}
+
+.btn-big{font-size:16px;padding:16px 32px}
 
 .modal{position:fixed;inset:0;display:none;z-index:100}
 .modal.is-open{display:block}
-.modal__backdrop{position:absolute;inset:0;background:rgba(0,0,0,.65)}
-.modal__content{position:relative;width:min(920px,calc(100% - 24px));margin:6vh auto;background:#121622;border-radius:16px}
-.modal__close{position:absolute;top:10px;right:10px;background:none;border:0;color:white;font-size:20px}
-.modal__body{display:grid;grid-template-columns:1.1fr .9fr}
-.modal__imgwrap{aspect-ratio:1/1;overflow:hidden}
-.modal__imgwrap img{width:100%;height:100%;object-fit:cover}
-.modal__info{padding:18px;display:flex;flex-direction:column;gap:12px}
-.modal__edit{align-self:flex-start}
+.modal__backdrop{position:absolute;inset:0;background:rgba(0,0,0,.7)}
+.modal__content{
+  position:relative;
+  width:min(900px,calc(100% - 24px));
+  margin:8vh auto;
+  background:#121622;
+  border-radius:20px;
+  overflow:hidden
+}
 
-#createModal input{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px 12px;color:white}
+.modal__close{
+  position:absolute;
+  top:12px;
+  right:12px;
+  background:none;
+  border:0;
+  color:white;
+  font-size:22px;
+  cursor:pointer
+}
+
+.modal__body{
+  display:grid;
+  grid-template-columns: 420px 1fr;
+  height: 520px;
+}
+
+.modal__imgwrap{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:#000;
+}
+
+.modal__imgwrap img{
+  width:100%;
+  height:100%;
+  object-fit:cover
+}
+
+.modal__info{
+  padding:24px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  height:100%;
+  overflow:hidden;
+}
+
+.modal__price{
+  font-size:22px;
+  font-weight:700;
+  color:#7aa2ff
+}
+
+.modal__description{
+  flex:1;
+  overflow-y:auto;
+  overflow-x:hidden;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:12px;
+  padding:12px 14px;
+  white-space:pre-wrap;
+  word-break:break-word;
+  overflow-wrap:anywhere;
+}
+
+#createModal input,#createModal textarea{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:12px;
+  padding:12px 14px;
+  color:white
+}
+
+#createModal textarea{min-height:100px}
+
+.card__title {
+  text-align: center;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.card__price {
+  text-align: center;
+  padding-bottom: 12px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #60a5fa;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.modal__edit{
+  margin-top:auto;
+  width:100%;
+}
+
+.modal__linkwrap{
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  font-size: 13px;
+  word-break: break-all;
+}
