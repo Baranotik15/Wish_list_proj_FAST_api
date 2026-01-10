@@ -276,9 +276,13 @@ a{color:inherit}
   animation: float 4s ease-in-out infinite;
 }
 
-.empty__text{
-  font-size:15px;
-  opacity:.7;
+.empty__text {
+  font-family: "Great Vibes", cursive;
+  font-size: 40px;
+  line-height: 1.2;
+  color: #d6b4ff;
+  opacity: 1;
+  text-shadow: 0 0 20px rgba(214, 180, 255, 0.4);
 }
 
 @keyframes float{
