@@ -5,6 +5,8 @@
   <title>Wishlist</title>
   <link rel="stylesheet" href="/static/css/styles.css">
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -15,14 +17,19 @@
   </div>
 </header>
 
-<main class="container">
-  <section class="grid" id="grid"></section>
+<main>
+  <div class="container">
 
-  <div class="empty" id="empty" hidden>
-  <img src="/static/img/empty.webp" class="empty__img">
-  <div class="empty__text">Неужели твой парень так крут, что исполнил все твои желания ?)))</div>
+    <section class="grid" id="grid"></section>
+
+    <div class="empty" id="empty" hidden>
+      <img src="/static/img/empty.webp" class="empty__img">
+      <div class="empty__text">
+        Неужели твой парень так крут, что исполнил все твои желания ?)))
+      </div>
+    </div>
+
   </div>
-
 </main>
 
 <div class="modal" id="modal">
@@ -41,7 +48,7 @@
         <div class="modal__linkwrap"><span id="modalLink"></span></div>
 
         <div class="modal__actions">
-          <button class="btn-primary modal__edit" id="editBtn">⚙️ Редактировать</button>
+          <button class="btn-edit modal__edit" id="editBtn">⚙️ Редактировать</button>
           <button class="btn-danger modal__delete" id="deleteBtn">🗑 Удалить</button>
         </div>
 

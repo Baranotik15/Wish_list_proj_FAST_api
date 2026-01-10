@@ -2,11 +2,24 @@
 
 *{box-sizing:border-box}
 html,body{height:100%}
+
 body{
   margin:0;
   font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
-  background:radial-gradient(circle at top,#14182a,#0b0d14 60%);
-  color:#e8e8ea
+  background:#0b0d14;
+  color:#e8e8ea;
+}
+
+main {
+  min-height: calc(100vh - 140px);
+  width: 100%;
+
+  background-image: url("/static/img/fon.jpg");
+  background-repeat: repeat;
+  background-size: auto;
+  background-position: top left;
+
+  padding-top: 40px;
 }
 
 a{color:inherit}
@@ -15,10 +28,13 @@ a{color:inherit}
 .header{
   position:sticky;
   top:0;
-  background:rgba(10,12,20,.8);
-  backdrop-filter:blur(12px);
-  border-bottom:1px solid rgba(255,255,255,.06);
-  z-index:10
+  background: linear-gradient(
+    180deg,
+    #5c0d00,
+    #1a0505
+  );
+  border-bottom: 1px solid rgba(255, 180, 180, 0.25);
+  z-index:10;
 }
 
 .header__inner{
@@ -35,7 +51,7 @@ a{color:inherit}
   font-family:"Playfair Display",serif;
   font-size:42px;
   font-weight:700;
-  background:linear-gradient(90deg,#7aa2ff,#d6b4ff);
+  background:#ffbdbb;
   -webkit-background-clip:text;
   -webkit-text-fill-color:transparent
 }
@@ -52,11 +68,10 @@ a{color:inherit}
 @media(max-width:440px){.grid{grid-template-columns:1fr}}
 
 .card{
-  background:linear-gradient(180deg,#15192b,#0f1220);
+  background: #5c0d00;
   border-radius:20px;
   overflow:hidden;
   cursor:pointer;
-  box-shadow:0 20px 40px rgba(0,0,0,.6);
   transition:.25s
 }
 
@@ -81,16 +96,21 @@ a{color:inherit}
 .card__title{
   text-align:center;
   padding:14px 10px 6px;
-  font-family:"Playfair Display",serif;
-  font-size:18px;
-  font-weight:600
+  font-family: "Caveat", cursive;
+  font-size:26px;
+  font-weight:600;
+  text-shadow:
+    0 2px 4px rgba(0,0,0,0.5),
+    0 0 8px rgba(255,180,160,0.35);
 }
 
 .card__price{
   text-align:center;
-  padding-bottom:14px;
+  padding-bottom:24px;
   font-weight:700;
-  color:#7aa2ff
+  color:#7aa2ff;
+  font-size:20px;
+  letter-spacing:0.5px;
 }
 
 .empty{
@@ -100,14 +120,14 @@ a{color:inherit}
 }
 
 .btn-primary{
-  background:linear-gradient(135deg,#5b8cff,#7b61ff);
-  color:white;
+  background:#d39d9d;
+  color: #5e1f1f;
   border:0;
   border-radius:14px;
   padding:14px 28px;
-  font-weight:700;
+  font-weight:900;
   cursor:pointer;
-  box-shadow:0 10px 30px rgba(120,120,255,.4)
+  font-family: "PT Serif", serif;
 }
 
 .btn-primary:hover{transform:translateY(-2px)}
@@ -117,13 +137,24 @@ a{color:inherit}
 .modal{position:fixed;inset:0;display:none;z-index:100}
 .modal.is-open{display:block}
 .modal__backdrop{position:absolute;inset:0;background:rgba(0,0,0,.7)}
+
 .modal__content{
   position:relative;
   width:min(900px,calc(100% - 24px));
   margin:8vh auto;
-  background:#121622;
-  border-radius:20px;
-  overflow:hidden
+
+  background: linear-gradient(
+    180deg,
+    #4b0a05,
+    #1a0505
+  );
+
+  border-radius:24px;
+  overflow:hidden;
+
+  box-shadow:
+    0 40px 100px rgba(0,0,0,0.8),
+    0 0 0 1px rgba(255,180,160,0.15);
 }
 
 .modal__close{
@@ -159,7 +190,6 @@ a{color:inherit}
 
   animation: imgPulse 6s ease-in-out infinite;
 }
-
 
 .modal__info{
   padding:24px;
@@ -199,26 +229,47 @@ a{color:inherit}
 
 #createModal textarea{min-height:100px}
 
-.card__title {
-  text-align: center;
-  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-  font-weight: 700;
-  letter-spacing: 0.3px;
-}
-
-.card__price {
-  text-align: center;
-  padding-bottom: 12px;
-  font-size: 15px;
-  font-weight: 800;
-  color: #60a5fa;
-  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-}
-
 .modal__edit{
   margin-top:auto;
   width:100%;
 }
+
+.btn-edit{
+  background: linear-gradient(180deg, #f3b1aa, #d48b84);
+  color: #5c0d00;
+
+  border: 1px solid rgba(120,20,10,0.35);
+  border-radius: 16px;
+
+  padding: 14px 28px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: "PT Serif", serif;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 8px 20px rgba(140, 20, 10, 0.35),
+    inset 0 1px 0 rgba(255,255,255,0.4);
+
+  transition: all 0.25s ease;
+}
+
+.btn-edit:hover{
+  transform: translateY(-2px);
+  background: linear-gradient(180deg, #f6c0bb, #de9a93);
+  box-shadow:
+    0 12px 30px rgba(160, 30, 20, 0.45),
+    inset 0 1px 0 rgba(255,255,255,0.5);
+}
+
+.btn-edit:active{
+  transform: translateY(0);
+  box-shadow:
+    0 4px 12px rgba(120,20,10,0.3),
+    inset 0 2px 6px rgba(0,0,0,0.25);
+}
+
 
 .modal__linkwrap{
   margin-top: 10px;
@@ -242,19 +293,37 @@ a{color:inherit}
 }
 
 .btn-danger{
-  background:linear-gradient(135deg,#ff5b5b,#ff3b3b);
-  color:white;
-  border:0;
-  border-radius:14px;
-  padding:14px 28px;
-  font-weight:700;
-  cursor:pointer;
-  box-shadow:0 10px 30px rgba(255,80,80,.35);
+  background: linear-gradient(180deg, #e57373, #b53939);
+  color: #fff5f5;
+
+  border: 1px solid rgba(120,20,10,0.4);
+  border-radius: 16px;
+
+  padding: 14px 28px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: "PT Serif", serif;
+
+  box-shadow:
+    0 8px 22px rgba(140, 20, 20, 0.4),
+    inset 0 1px 0 rgba(255,255,255,0.25);
+
+  transition: all 0.25s ease;
 }
 
 .btn-danger:hover{
-  transform:translateY(-2px);
-  filter:brightness(1.1);
+  transform: translateY(-2px);
+  background: linear-gradient(180deg, #ef8c8c, #c24a4a);
+  box-shadow:
+    0 12px 30px rgba(160, 30, 30, 0.5),
+    inset 0 1px 0 rgba(255,255,255,0.35);
+}
+
+.btn-danger:active{
+  transform: translateY(0);
+  box-shadow:
+    0 4px 12px rgba(120,20,20,0.4),
+    inset 0 2px 6px rgba(0,0,0,0.3);
 }
 
 .empty{
@@ -271,18 +340,35 @@ a{color:inherit}
   width: auto;
   height: 240px;
   transform: scale(1.6);
-  filter: drop-shadow(0 20px 40px rgba(0,0,0,0.6));
+
+  filter:
+    drop-shadow(0 30px 50px rgba(105, 25, 7, 0.9))
+    saturate(1.3)
+    contrast(1);
+
   transition: transform 0.5s ease;
   animation: float 4s ease-in-out infinite;
+  background: rgba(0,0,0,0.001);
 }
 
 .empty__text {
   font-family: "Great Vibes", cursive;
   font-size: 40px;
+  font-weight: 700;
   line-height: 1.2;
-  color: #d6b4ff;
+  color: #6A1708;
   opacity: 1;
-  text-shadow: 0 0 20px rgba(214, 180, 255, 0.4);
+
+  -webkit-text-stroke: 0.6px #6A1708;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 0 0 rgba(0,0,0,1));
+
+  text-shadow:
+    -1px -1px 0 #f2e7e0,
+     1px -1px 0 #f2e7e0,
+    -1px  1px 0 #f2e7e0,
+     1px  1px 0 #f2e7e0,
+     0 0 20px rgba(105, 25, 7, 0.9);
 }
 
 @keyframes float{
