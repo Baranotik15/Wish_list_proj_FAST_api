@@ -3,6 +3,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 from app.db.database import AsyncSessionLocal
 from app.models.wish import Wish
+from app.schemas.wish import WishOut
 import os
 import uuid
 
@@ -15,13 +16,13 @@ async def get_db():
         yield session
 
 
-@router.get("/")
+@router.get("/", response_model=list[WishOut])
 async def get_wishes(db: AsyncSession = Depends(get_db)):
     result = await db.execute(select(Wish))
     return result.scalars().all()
 
 
-@router.get("/{wish_id}")
+@router.get("/{wish_id}", response_model=WishOut)
 async def get_wish(wish_id: int, db: AsyncSession = Depends(get_db)):
     result = await db.execute(select(Wish).where(Wish.id == wish_id))
     wish = result.scalar_one_or_none()
@@ -30,7 +31,7 @@ async def get_wish(wish_id: int, db: AsyncSession = Depends(get_db)):
     return wish
 
 
-@router.post("/")
+@router.post("/", response_model=WishOut)
 async def post_wish(
     title: str = Form(...),
     description: str | None = Form(None),
@@ -59,7 +60,7 @@ async def post_wish(
     return wish
 
 
-@router.patch("/{wish_id}")
+@router.patch("/{wish_id}", response_model=WishOut)
 async def update_wish(
     wish_id: int,
     title: str | None = Form(None),
